@@ -31,7 +31,7 @@
 # 1-Data normalizasyonu
 
 "Data normalizasyonu" diyerek aslında sql veri tabanlarındaki normalizasyon kavramını ifade etmek istiyorum.
-Burada çok benzer birşey amaçlıyoruz.
+Burada çok benzer bir şey amaçlıyoruz.
 
 ## 1.1- Verinin en sağlam şekilde tutulması:
 
@@ -64,7 +64,7 @@ Burada çok benzer birşey amaçlıyoruz.
 >
 >Bu örnekte hem Board'da BoardObject'lerin yerini tutuyoruz hem de BoardObject'te kendi cell'ini tutuyoruz.
 >
->Buradaki sorun böyle yanlış birşeye izin veriyor olmamız:
+>Buradaki sorun böyle yanlış bir şeye izin veriyor olmamız:
 >```cs
 >var boardObject = board.Get(new Vector2Int(0,0));
 >boardObject.Cell = new Vector2Int(1, 0);
@@ -84,7 +84,7 @@ Burada çok benzer birşey amaçlıyoruz.
 >B-Get'te objeyi klonlayıp klonunu sunmak veya gette immutable (yani readonly) obje sunmak. ([data-modelleri](#332-data-modelleri)'ne bakabiliriz)
 >
 >
->C-Boarddaki Add ve Remove'u kaldırmak ve Board'un board objectleri reaktif indexleyip sunması:
+>C-Board'daki Add ve Remove'u kaldırmak ve Board'un board objectleri reaktif indexleyip sunması:
 >
 >    ```cs
 >    public class Board : MonoBehaviour {
@@ -505,6 +505,25 @@ Bir değişkenin aynı anda birden fazla sahibi olmamalı.
 >|_Soldiers
 >```
 >
+>```mermaid
+>graph TD
+>    A[GameContext] --> B[BuildingsModel]
+>    B --> C[Buildings]
+>    C --> D[Barracks]
+>    D --> E[Training]
+>    E --> F[Soldiers]
+>    C --> G[Hospital]
+>    G --> H[Healing]
+>    H --> I[Soldiers]
+>    A --> J[ResourcesModel]
+>    J --> K[BasicResources]
+>    J --> L[Soldiers]
+>    A --> M[WorldSquadsModel]
+>    A --> N[Squads]
+>    A --> O[Heroes]
+>    A --> P[Soldiers]
+>```
+>
 >Bu ağaçtaki bütün ilişkiler ownership ilişkileri
 >
 >Ownership olmayan bir ilişki örneği için BuildingCellIndexModel'i verebilirim:
@@ -531,10 +550,10 @@ Bir değişkenin aynı anda birden fazla sahibi olmamalı.
 >Weak referanslara mümkün olduğunca güvenmemek ve kontrol etmek gerekir.
 >Objenin lifecycleını yöneten yer objenin ownerıdır. Owner'ı istediği gibi objeyi yok edebilir.
 >Obje poollanmış bir objeyse ownerı poola koyup geri çıkarabilir.
->Bunun gibi durumları weak refarans kullanacak taraf takip etmelidir.
+>Bunun gibi durumları weak referans kullanacak taraf takip etmelidir.
 >
 
->### Weak referance örnekleri:
+>### Weak referans örnekleri:
 >>### PooledObjRef:
 >>Bir obje poola geri döndüğünde otomatik invalide olan bir weak referans.
 >>```cs
@@ -628,5 +647,5 @@ Kullandığımız ownership yönetim biçimleri:
 >
 >MissionManager, TutorialManager felan olsa belki kendi state'ini içinde private yönetebilir ama yine de çıkmaza girmesi olası geliyor bana.
 >
->Managerların birbirleri üzerinden ilgili private datalara erişimleri olmadığı için çok spesifik, birbirleri için tanımlanan özel methodlar çağırmaya başlaması bence çok kötü birşey.
+>Managerların birbirleri üzerinden ilgili private datalara erişimleri olmadığı için çok spesifik, birbirleri için tanımlanan özel metotlar çağırmaya başlaması bence çok kötü bir şey.
 >Bunu gördüğümüz zaman datayı ayırıp public yapmalıyız bence. Datayı behaviourdan ayırmak spagetti kodu direk çözüyor dependency ilişkilerini ağaç haline getiriyor.
